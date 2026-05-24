@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/notes.styles";
+import { styles } from "./_styles/notes.styles";
 
 export default function Notes() {
   const router = useRouter();
@@ -11,27 +11,27 @@ export default function Notes() {
   const [notes, setNotes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
 
-  useEffect(() => {
-    fetchNotes();
+  const fetchNotes = useCallback(async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from('notas')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('notebook_id', notebookId)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error loading notes:', error.message);
+    } else {
+      setNotes(data || []);
+    }
   }, [notebookId]);
 
-  const fetchNotes = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
-
-  const { data, error } = await supabase
-    .from('notas')
-    .select('*')
-    .eq('user_id', user.id)
-    .eq('notebook_id', notebookId)
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    console.error('Error loading notes:', error.message);
-  } else {
-    setNotes(data || []);
-  }
-};
+  useEffect(() => {
+    fetchNotes();
+  }, [fetchNotes]);
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));

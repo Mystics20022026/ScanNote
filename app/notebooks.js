@@ -9,7 +9,7 @@ import {
   TouchableOpacity, View
 } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/notebooks.styles";
+import { styles } from "./_styles/notebooks.styles";
 
 export default function Notebooks() {
   const router = useRouter();

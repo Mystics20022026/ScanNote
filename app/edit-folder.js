@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/edit-folder.styles";
+import { styles } from "./_styles/edit-folder.styles";
 
 export default function EditFolder() {
   const router = useRouter();
@@ -12,25 +12,25 @@ export default function EditFolder() {
   const [description, setDescription] = useState('');
 
   useEffect(() => {
+    const fetchFolderDetails = async () => {
+      const { data, error } = await supabase
+        .from('folders')
+        .select('*')
+        .eq('id', folderId)
+        .single();
+
+      if (error) {
+        console.error('Error loading folder:', error.message);
+      } else {
+        setName(data.name);
+        setDescription(data.description || '');
+      }
+    };
+
     if (folderId) {
       fetchFolderDetails();
     }
   }, [folderId]);
-
-  const fetchFolderDetails = async () => {
-    const { data, error } = await supabase
-      .from('folders')
-      .select('*')
-      .eq('id', folderId)
-      .single();
-
-    if (error) {
-      console.error('Error loading folder:', error.message);
-    } else {
-      setName(data.name);
-      setDescription(data.description || '');
-    }
-  };
 
   const handleUpdate = async () => {
     if (name.trim() === '') {

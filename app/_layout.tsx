@@ -32,11 +32,11 @@ export default function RootLayout() {
     } else if (session && inAuthScreen) {
       router.replace('/');
     }
-  }, [session, segments, loading]);
+  }, [session, segments, loading, router]);
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="login" options={{ headerShown: false }} />
       <Stack.Screen name="register" options={{ headerShown: false }} />
     </Stack>

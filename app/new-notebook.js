@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/new-notebook.styles";
+import { styles } from "./_styles/new-notebook.styles";
 
 export default function NewNotebook() {
   const router = useRouter();

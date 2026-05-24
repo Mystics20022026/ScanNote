@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/login.styles";
+import { styles } from "./_styles/login.styles";
 
 export default function Register() {
   const router = useRouter();

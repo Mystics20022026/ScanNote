@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/new-note.styles";
+import { styles } from "./_styles/new-note.styles";
 
 export default function NewNote() {
   const router = useRouter();
@@ -155,7 +155,7 @@ export default function NewNote() {
 
             {notebooks.length === 0 && (
               <Text style={{ color: '#94A3B8', padding: 12, fontSize: 14 }}>
-                You don't have any notebooks yet.
+                You don&apos;t have any notebooks yet.
               </Text>
             )}
           </View>
