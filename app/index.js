@@ -70,7 +70,7 @@ export default function Home() {
               style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
             >
               <Text style={{ fontSize: 24, color: '#2563EB' }}>✦</Text>
-              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>New Note</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 11 }} numberOfLines={1}>New Note</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -78,15 +78,15 @@ export default function Home() {
               style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
             >
               <Text style={{ fontSize: 24, color: '#2563EB' }}>⌖</Text>
-              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>Scan</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 11 }} numberOfLines={1}>Scan</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               onPress={() => router.push('/new-notebook')}
-              style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
+              style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', justifyContent: 'center', elevation: 3 }}
             >
               <Text style={{ fontSize: 24, color: '#2563EB' }}>⧉</Text>
-              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>Notebook</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 11, textAlign: 'center' }}>{"New\nNotebook"}</Text>
             </TouchableOpacity>
           </View>
 
@@ -99,7 +99,7 @@ export default function Home() {
           </View>
 
           {notebooks.length === 0 ? (
-            <Text style={{ color: '#94A3B8', fontSize: 14, marginBottom: 28 }}>You don't have any notebooks yet.</Text>
+            <Text style={{ color: '#94A3B8', fontSize: 14, marginBottom: 28 }}>You don&apos;t have any notebooks yet.</Text>
           ) : (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 28 }}>
               {notebooks.map((nb) => (
@@ -132,7 +132,7 @@ export default function Home() {
           </View>
 
           {notes.length === 0 ? (
-            <Text style={{ color: '#94A3B8', fontSize: 14 }}>You don't have any notes yet.</Text>
+            <Text style={{ color: '#94A3B8', fontSize: 14 }}>You don&apos;t have any notes yet.</Text>
           ) : (
             notes.map((note) => (
               <TouchableOpacity

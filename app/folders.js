@@ -9,7 +9,7 @@ import {
   TouchableOpacity, View
 } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/folders.styles";
+import { styles } from "./_styles/folders.styles";
 
 export default function Folders() {
   const router = useRouter();

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/edit-notebook.styles";
+import { styles } from "./_styles/edit-notebook.styles";
 
 export default function EditNotebook() {
   const router = useRouter();
@@ -12,25 +12,25 @@ export default function EditNotebook() {
   const [description, setDescription] = useState('');
 
   useEffect(() => {
+    const fetchNotebookDetails = async () => {
+      const { data, error } = await supabase
+        .from('notebooks')
+        .select('*')
+        .eq('id', notebookId)
+        .single();
+
+      if (error) {
+        console.error('Error loading notebook:', error.message);
+      } else {
+        setName(data.name);
+        setDescription(data.description || '');
+      }
+    };
+
     if (notebookId) {
       fetchNotebookDetails();
     }
   }, [notebookId]);
-
-  const fetchNotebookDetails = async () => {
-    const { data, error } = await supabase
-      .from('notebooks')
-      .select('*')
-      .eq('id', notebookId)
-      .single();
-
-    if (error) {
-      console.error('Error loading notebook:', error.message);
-    } else {
-      setName(data.name);
-      setDescription(data.description || '');
-    }
-  };
 
   const handleUpdate = async () => {
     if (name.trim() === '') {

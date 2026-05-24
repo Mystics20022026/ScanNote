@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/see-note.styles";
+import { styles } from "./_styles/see-note.styles";
 
 export default function SeeNote() {
   const router = useRouter();
@@ -11,24 +11,24 @@ export default function SeeNote() {
   const [note, setNote] = useState({ title: '', content: '' });
 
   useEffect(() => {
+    const fetchNote = async () => {
+      const { data, error } = await supabase
+        .from('notas')
+        .select('*')
+        .eq('id', noteId)
+        .single();
+
+      if (error) {
+        console.error('Error loading note:', error.message);
+      } else {
+        setNote(data);
+      }
+    };
+
     if (noteId) {
       fetchNote();
     }
   }, [noteId]);
-
-  const fetchNote = async () => {
-    const { data, error } = await supabase
-      .from('notas')
-      .select('*')
-      .eq('id', noteId)
-      .single();
-
-    if (error) {
-      console.error('Error loading note:', error.message);
-    } else {
-      setNote(data);
-    }
-  };
 
   const handleDelete = async () => {
     Alert.alert('Delete', 'Are you sure you want to delete this note?', [

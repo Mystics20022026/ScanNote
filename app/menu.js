@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { styles } from "./styles/menu.styles";
+import { Text, TouchableOpacity, View } from 'react-native';
+import { styles } from "./_styles/menu.styles";
 
 export default function Menu() {
   const router = useRouter();

@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useState, useRef } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Alert } from 'react-native';
+import { Text, View, TouchableOpacity, Alert } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
-import { styles } from "./styles/camera.styles";
+import { styles } from "./_styles/camera.styles";
 
 export default function Camera() {
   const router = useRouter();

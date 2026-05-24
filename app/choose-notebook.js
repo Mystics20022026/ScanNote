@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/choose-notebook.styles";
+import { styles } from "./_styles/choose-notebook.styles";
 
 export default function ChooseNotebook() {
   const router = useRouter();

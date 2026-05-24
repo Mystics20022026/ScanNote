@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/login.styles";
+import { styles } from "./_styles/login.styles";
 
 export default function Login() {
   const router = useRouter();
@@ -67,7 +67,7 @@ export default function Login() {
             style={styles.registerLink} 
             onPress={() => router.push("/register")}
           >
-            <Text style={styles.registerLinkText}>Don't have an account? Sign up</Text>
+            <Text style={styles.registerLinkText}>Don&apos;t have an account? Sign up</Text>
           </TouchableOpacity>
         </View>
       </View>

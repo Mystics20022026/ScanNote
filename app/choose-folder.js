@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./styles/choose-folder.styles";
+import { styles } from "./_styles/choose-folder.styles";
 
 export default function ChooseFolder() {
   const router = useRouter();
