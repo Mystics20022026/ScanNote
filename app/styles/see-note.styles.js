@@ -1,0 +1,112 @@
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F1F5F9',
+  },
+  header: {
+    backgroundColor: '#2544AD',
+    paddingVertical: 35,
+    alignItems: 'center',
+    marginHorizontal: 10,
+    marginTop: 10,
+    borderRadius: 15,
+  },
+  headerText: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  scrollContent: {
+    paddingHorizontal: 20,
+    paddingBottom: 120,
+  },
+  noteTitleDisplay: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#555',
+    textAlign: 'center',
+    marginTop: 25,
+    marginBottom: 20,
+  },
+  contentCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    padding: 20,
+    minHeight: 350,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+  },
+  contentText: {
+    fontSize: 14,
+    color: '#333',
+    lineHeight: 20,
+  },
+  actionButtonsContainer: {
+    marginTop: 20,
+    gap: 12,
+  },
+  deleteButton: {
+    backgroundColor: '#DCE6F5',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    elevation: 2,
+  },
+  deleteButtonText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  editButton: {
+    backgroundColor: '#2544AD',
+    paddingVertical: 14,
+    borderRadius: 8,
+    alignItems: 'center',
+    elevation: 3,
+  },
+  editButtonText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+  footerSticky: {
+    position: 'absolute',
+    bottom: 25,
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 15,
+  },
+  backButton: {
+    flex: 1,
+    backgroundColor: '#DCE6F5',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    elevation: 2,
+  },
+  backButtonText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  seeNotesButton: {
+    flex: 1,
+    backgroundColor: '#2544AD',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    elevation: 3,
+  },
+  seeNotesButtonText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#ffffff',
+  },
+});
