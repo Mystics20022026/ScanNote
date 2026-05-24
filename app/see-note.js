@@ -24,17 +24,17 @@ export default function SeeNote() {
       .single();
 
     if (error) {
-      console.error('Erro ao carregar nota:', error.message);
+      console.error('Error loading note:', error.message);
     } else {
       setNote(data);
     }
   };
 
   const handleDelete = async () => {
-    Alert.alert('Eliminar', 'Tens a certeza que queres apagar esta nota?', [
-      { text: 'Cancelar', style: 'cancel' },
+    Alert.alert('Delete', 'Are you sure you want to delete this note?', [
+      { text: 'Cancel', style: 'cancel' },
       {
-        text: 'Apagar',
+        text: 'Delete',
         style: 'destructive',
         onPress: async () => {
           const { error } = await supabase.from('notas').delete().eq('id', noteId);

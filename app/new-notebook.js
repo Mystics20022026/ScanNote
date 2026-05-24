@@ -10,14 +10,14 @@ export default function NewNotebook() {
 
   const handleSave = async () => {
     if (name.trim() === '') {
-      Alert.alert('Atenção', 'O nome do caderno é obrigatório!');
+      Alert.alert('Attention', 'Notebook name is required!');
       return;
     }
 
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      Alert.alert('Erro', 'Não estás autenticado.');
+      Alert.alert('Error', 'You are not authenticated.');
       return;
     }
 
@@ -29,10 +29,10 @@ export default function NewNotebook() {
       }]);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível criar o caderno.');
+      Alert.alert('Error', 'Could not create the notebook.');
       console.error(error);
     } else {
-      Alert.alert('Sucesso', 'Caderno criado com sucesso!');
+      Alert.alert('Success', 'Notebook created successfully!');
       setName('');
       router.replace('/');
     }

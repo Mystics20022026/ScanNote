@@ -49,16 +49,16 @@ export default function Folders() {
 
   const handleDelete = () => {
     if (!selectedId) {
-      Alert.alert('Atenção', 'Seleciona uma pasta primeiro.');
+      Alert.alert('Attention', 'Select a folder first.');
       return;
     }
     Alert.alert(
-      'Eliminar',
-      `Tens a certeza que queres eliminar "${selectedFolder?.name}"?`,
+      'Delete',
+      `Are you sure you want to delete "${selectedFolder?.name}"?`,
       [
-        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Eliminar',
+          text: 'Delete',
           style: 'destructive',
           onPress: async () => {
             const { error } = await supabase
@@ -67,7 +67,7 @@ export default function Folders() {
               .eq('id', selectedId);
 
             if (error) {
-              Alert.alert('Erro', 'Não foi possível eliminar a pasta.');
+              Alert.alert('Error', 'Could not delete the folder.');
             } else {
               fetchFolders();
               setSelectedId(null);
@@ -80,7 +80,7 @@ export default function Folders() {
 
   const handleEdit = () => {
     if (!selectedId) {
-      Alert.alert('Atenção', 'Seleciona uma pasta primeiro.');
+      Alert.alert('Attention', 'Select a folder first.');
       return;
     }
     setInputName(selectedFolder?.name || '');
@@ -96,7 +96,7 @@ export default function Folders() {
       .eq('id', selectedId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível renomear a pasta.');
+      Alert.alert('Error', 'Could not rename the folder.');
     } else {
       fetchFolders();
       setRenameModal(false);
@@ -115,7 +115,7 @@ export default function Folders() {
     .insert([{ name: inputName.trim(), user_id: user.id }]);
 
   if (error) {
-    Alert.alert('Erro', 'Não foi possível criar a pasta.');
+    Alert.alert('Error', 'Could not create the folder.');
   } else {
     fetchFolders();
     setNewFolderModal(false);
@@ -134,7 +134,7 @@ export default function Folders() {
       </View>
 
       <Text style={styles.subTitle}>My Folders</Text>
-      <Text style={styles.resumeText}>Resume</Text>
+      <Text style={styles.resumeText}>Summary</Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.gridContainer}>
@@ -177,7 +177,7 @@ export default function Folders() {
           style={styles.newFolderButton}
           onPress={() => { setInputName(''); setNewFolderModal(true); }}
         >
-          <Text style={styles.newFolderButtonText}>New Folders</Text>
+          <Text style={styles.newFolderButtonText}>New Folder</Text>
         </TouchableOpacity>
       </View>
 
@@ -199,10 +199,10 @@ export default function Folders() {
               autoFocus
             />
             <TouchableOpacity style={styles.modalConfirmButton} onPress={handleNewFolder}>
-              <Text style={styles.modalConfirmText}>Criar</Text>
+              <Text style={styles.modalConfirmText}>Create</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.modalCancelButton} onPress={() => setNewFolderModal(false)}>
-              <Text style={styles.modalCancelText}>Cancelar</Text>
+              <Text style={styles.modalCancelText}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -219,17 +219,17 @@ export default function Folders() {
             <Text style={styles.modalTitle}>Rename Folder</Text>
             <TextInput
               style={styles.modalInput}
-              placeholder="Novo nome"
+              placeholder="New name"
               placeholderTextColor="#94A3B8"
               value={inputName}
               onChangeText={setInputName}
               autoFocus
             />
             <TouchableOpacity style={styles.modalConfirmButton} onPress={handleRenameConfirm}>
-              <Text style={styles.modalConfirmText}>Guardar</Text>
+              <Text style={styles.modalConfirmText}>Save</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.modalCancelButton} onPress={() => setRenameModal(false)}>
-              <Text style={styles.modalCancelText}>Cancelar</Text>
+              <Text style={styles.modalCancelText}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>

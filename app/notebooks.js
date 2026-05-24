@@ -37,7 +37,7 @@ export default function Notebooks() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    console.error('Erro ao carregar notebooks:', error.message);
+    console.error('Error loading notebooks:', error.message);
   } else {
     setNotebooks(data || []);
   }
@@ -49,16 +49,16 @@ export default function Notebooks() {
 
   const handleDelete = () => {
     if (!selectedId) {
-      Alert.alert('Atenção', 'Seleciona um caderno primeiro.');
+      Alert.alert('Attention', 'Select a notebook first.');
       return;
     }
     Alert.alert(
-      'Eliminar',
-      `Tens a certeza que queres eliminar "${selectedNotebook?.name}"?`,
+      'Delete',
+      `Are you sure you want to delete "${selectedNotebook?.name}"?`,
       [
-        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Eliminar',
+          text: 'Delete',
           style: 'destructive',
           onPress: async () => {
             const { error } = await supabase
@@ -67,7 +67,7 @@ export default function Notebooks() {
               .eq('id', selectedId);
 
             if (error) {
-              Alert.alert('Erro', 'Não foi possível eliminar o caderno.');
+              Alert.alert('Error', 'Could not delete the notebook.');
             } else {
               fetchNotebooks();
               setSelectedId(null);
@@ -80,7 +80,7 @@ export default function Notebooks() {
 
   const handleEdit = () => {
     if (!selectedId) {
-      Alert.alert('Atenção', 'Seleciona um caderno primeiro.');
+      Alert.alert('Attention', 'Select a notebook first.');
       return;
     }
     setInputName(selectedNotebook?.name || '');
@@ -96,7 +96,7 @@ export default function Notebooks() {
       .eq('id', selectedId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível renomear o caderno.');
+      Alert.alert('Error', 'Could not rename the notebook.');
     } else {
       fetchNotebooks();
       setRenameModal(false);
@@ -115,7 +115,7 @@ export default function Notebooks() {
     .insert([{ name: inputName.trim(), user_id: user.id }]);
 
   if (error) {
-    Alert.alert('Erro', 'Não foi possível criar o caderno.');
+    Alert.alert('Error', 'Could not create the notebook.');
   } else {
     fetchNotebooks();
     setNewNotebookModal(false);
@@ -135,7 +135,7 @@ export default function Notebooks() {
       </View>
 
       <Text style={styles.subTitle}>My Notebooks</Text>
-      <Text style={styles.resumeText}>Resume</Text>
+      <Text style={styles.resumeText}>Summary</Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.gridContainer}>
@@ -192,20 +192,20 @@ export default function Notebooks() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalSheet}>
-            <Text style={styles.modalTitle}>Novo Caderno</Text>
+            <Text style={styles.modalTitle}>New Notebook</Text>
             <TextInput
               style={styles.modalInput}
-              placeholder="Nome do caderno"
+              placeholder="Notebook name"
               placeholderTextColor="#94A3B8"
               value={inputName}
               onChangeText={setInputName}
               autoFocus
             />
             <TouchableOpacity style={styles.modalConfirmButton} onPress={handleNewNotebook}>
-              <Text style={styles.modalConfirmText}>Criar</Text>
+              <Text style={styles.modalConfirmText}>Create</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.modalCancelButton} onPress={() => setNewNotebookModal(false)}>
-              <Text style={styles.modalCancelText}>Cancelar</Text>
+              <Text style={styles.modalCancelText}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -219,20 +219,20 @@ export default function Notebooks() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalSheet}>
-            <Text style={styles.modalTitle}>Renomear Caderno</Text>
+            <Text style={styles.modalTitle}>Rename Notebook</Text>
             <TextInput
               style={styles.modalInput}
-              placeholder="Novo nome"
+              placeholder="New name"
               placeholderTextColor="#94A3B8"
               value={inputName}
               onChangeText={setInputName}
               autoFocus
             />
             <TouchableOpacity style={styles.modalConfirmButton} onPress={handleRenameConfirm}>
-              <Text style={styles.modalConfirmText}>Guardar</Text>
+              <Text style={styles.modalConfirmText}>Save</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.modalCancelButton} onPress={() => setRenameModal(false)}>
-              <Text style={styles.modalCancelText}>Cancelar</Text>
+              <Text style={styles.modalCancelText}>Cancel</Text>
             </TouchableOpacity>
           </View>
         </View>

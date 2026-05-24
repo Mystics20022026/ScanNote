@@ -38,18 +38,18 @@ export default function NewNote() {
 
   const handleSave = async () => {
     if (text.trim() === '') {
-      Alert.alert('Atenção', 'O texto detetado está vazio!');
+      Alert.alert('Attention', 'The detected text is empty!');
       return;
     }
 
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      Alert.alert('Erro', 'Não estás autenticado.');
+      Alert.alert('Error', 'You are not authenticated.');
       return;
     }
 
-    const finalTitle = noteName.trim() === '' ? 'Nota sem título' : noteName.trim();
+    const finalTitle = noteName.trim() === '' ? 'Untitled note' : noteName.trim();
 
     const { error } = await supabase
       .from('notas')
@@ -61,10 +61,10 @@ export default function NewNote() {
       }]);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível guardar a nota.');
+      Alert.alert('Error', 'Could not save the note.');
       console.error(error);
     } else {
-      Alert.alert('Sucesso', 'Nota guardada com sucesso!');
+      Alert.alert('Success', 'Note saved successfully!');
       setText('');
       setNoteName('');
       setSelectedNotebook(null);
@@ -105,7 +105,7 @@ export default function NewNote() {
           textAlignVertical="top"
         />
 
-        {/* Seleção opcional de notebook */}
+        {/* Optional notebook selection */}
         <TouchableOpacity
           style={{
             backgroundColor: '#1E3A5F',
@@ -119,7 +119,7 @@ export default function NewNote() {
           onPress={() => setShowNotebooks(!showNotebooks)}
         >
           <Text style={{ color: '#fff', fontSize: 14 }}>
-            {selectedNotebook ? `Notebook: ${selectedNotebook.name}` : 'Adicionar a um notebook (opcional)'}
+            {selectedNotebook ? `Notebook: ${selectedNotebook.name}` : 'Add to a notebook (optional)'}
           </Text>
           <Text style={{ color: '#94A3B8', fontSize: 18 }}>{showNotebooks ? '▲' : '▼'}</Text>
         </TouchableOpacity>
@@ -135,7 +135,7 @@ export default function NewNote() {
               style={{ padding: 12, borderBottomWidth: 1, borderBottomColor: '#1E3A5F' }}
               onPress={() => { setSelectedNotebook(null); setShowNotebooks(false); }}
             >
-              <Text style={{ color: '#94A3B8', fontSize: 14 }}>Nenhum notebook</Text>
+              <Text style={{ color: '#94A3B8', fontSize: 14 }}>No notebook</Text>
             </TouchableOpacity>
 
             {notebooks.map((nb) => (
@@ -155,7 +155,7 @@ export default function NewNote() {
 
             {notebooks.length === 0 && (
               <Text style={{ color: '#94A3B8', padding: 12, fontSize: 14 }}>
-                Não tens notebooks criados.
+                You don't have any notebooks yet.
               </Text>
             )}
           </View>

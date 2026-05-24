@@ -28,7 +28,7 @@ export default function Menu() {
           style={styles.button}
           onPress={() => router.push('/notebooks')}
         >
-          <Text style={styles.buttonText}>See NoteBooks</Text>
+          <Text style={styles.buttonText}>See Notebooks</Text>
         </TouchableOpacity>
       </View>
     </View>

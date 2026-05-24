@@ -26,7 +26,7 @@ export default function ChooseNotebook() {
     .order('name', { ascending: true });
 
   if (error) {
-    console.error('Erro ao carregar cadernos:', error.message);
+    console.error('Error loading notebooks:', error.message);
   } else {
     setNotebooks(data || []);
   }
@@ -38,7 +38,7 @@ export default function ChooseNotebook() {
 
   const handleSaveNote = async () => {
   if (!selectedId) {
-    Alert.alert('Atenção', 'Por favor, seleciona um caderno.');
+    Alert.alert('Attention', 'Please select a notebook.');
     return;
   }
 
@@ -48,16 +48,16 @@ export default function ChooseNotebook() {
   const { error } = await supabase
     .from('notas')
     .insert([{ 
-      title: noteTitle || 'Nota sem título',
+      title: noteTitle || 'Untitled note',
       content: noteContent,
       notebook_id: selectedId,
       user_id: user.id
     }]);
 
   if (error) {
-    Alert.alert('Erro', 'Não foi possível guardar a nota.');
+    Alert.alert('Error', 'Could not save the note.');
   } else {
-    Alert.alert('Sucesso', 'Nota guardada no caderno selecionado!');
+    Alert.alert('Success', 'Note saved in the selected notebook!');
     router.push('/notebooks');
   }
 };

@@ -25,7 +25,7 @@ export default function EditNote() {
       .single();
 
     if (error) {
-      console.error('Erro ao carregar nota:', error.message);
+      console.error('Error loading note:', error.message);
     } else {
       setNoteName(data.title);
       setText(data.content);
@@ -34,22 +34,22 @@ export default function EditNote() {
 
   const handleUpdate = async () => {
     if (text.trim() === '') {
-      Alert.alert('Atenção', 'O conteúdo da nota não pode estar vazio.');
+      Alert.alert('Attention', 'Note content cannot be empty.');
       return;
     }
 
     const { error } = await supabase
       .from('notas')
       .update({ 
-        title: noteName.trim() || 'Nota sem título',
+        title: noteName.trim() || 'Untitled note',
         content: text.trim() 
       })
       .eq('id', noteId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível atualizar a nota.');
+      Alert.alert('Error', 'Could not update the note.');
     } else {
-      Alert.alert('Sucesso', 'Nota atualizada!');
+      Alert.alert('Success', 'Note updated!');
       router.back();
     }
   };
@@ -65,7 +65,7 @@ export default function EditNote() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.subTitle}>Editar Notas</Text>
+        <Text style={styles.subTitle}>Edit Note</Text>
 
         <View style={styles.noteNameContainer}>
           <TextInput

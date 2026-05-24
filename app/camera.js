@@ -23,14 +23,14 @@ export default function Camera() {
     return (
       <View style={styles.permissionContainer}>
         <Text style={styles.permissionText}>
-          Precisamos de permissão para usar a câmera
+          We need permission to use the camera
         </Text>
         <TouchableOpacity
           style={styles.permissionButton}
           onPress={requestPermission}
         >
           <Text style={styles.permissionButtonText}>
-            Conceder Permissão
+            Grant Permission
           </Text>
         </TouchableOpacity>
       </View>
@@ -68,7 +68,7 @@ export default function Camera() {
 
     if (extractedText.trim() === '') {
       extractedText =
-        'Não foi possível extrair texto claramente.\n\nTente usar uma imagem mais nítida e com boa iluminação.';
+        'Could not extract text clearly.\n\nTry using a sharper image with good lighting.';
     }
 
     return extractedText.trim();
@@ -110,8 +110,8 @@ export default function Camera() {
       });
     } catch (error) {
       Alert.alert(
-        'Erro',
-        'Não foi possível conectar ao serviço de OCR.\nVerifique sua internet.'
+        'Error',
+        'Could not connect to the OCR service.\nCheck your internet connection.'
       );
       console.log(error);
     } finally {
@@ -124,7 +124,7 @@ export default function Camera() {
 
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert('Permissão negada', 'Precisamos de acesso à galeria para selecionar imagens.');
+      Alert.alert('Permission denied', 'We need access to the gallery to select images.');
       return;
     }
 
@@ -145,8 +145,8 @@ export default function Camera() {
       });
     } catch (error) {
       Alert.alert(
-        'Erro',
-        'Não foi possível conectar ao serviço de OCR.\nVerifique sua internet.'
+        'Error',
+        'Could not connect to the OCR service.\nCheck your internet connection.'
       );
       console.log(error);
     } finally {

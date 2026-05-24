@@ -27,7 +27,7 @@ export default function Notes() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    console.error('Erro ao carregar notas:', error.message);
+    console.error('Error loading notes:', error.message);
   } else {
     setNotes(data || []);
   }
@@ -39,7 +39,7 @@ export default function Notes() {
 
   const handleDelete = async () => {
     if (!selectedId) {
-      Alert.alert('Atenção', 'Seleciona uma nota primeiro.');
+      Alert.alert('Attention', 'Select a note first.');
       return;
     }
 
@@ -49,7 +49,7 @@ export default function Notes() {
       .eq('id', selectedId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível eliminar a nota.');
+      Alert.alert('Error', 'Could not delete the note.');
     } else {
       fetchNotes();
       setSelectedId(null);
@@ -67,7 +67,7 @@ export default function Notes() {
         <Text style={styles.headerText}>ScanNote</Text>
       </View>
 
-      <Text style={styles.subTitle}>{notebookName || 'Matemática'}</Text>
+      <Text style={styles.subTitle}>{notebookName || 'Mathematics'}</Text>
       <Text style={styles.resumeText}>Notes</Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>

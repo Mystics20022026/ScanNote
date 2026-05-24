@@ -13,7 +13,7 @@ export default function Register() {
 
   const handleRegister = async () => {
   if (!name || !email || !password) {
-    Alert.alert("Erro", "Preenche todos os campos");
+    Alert.alert("Error", "Please fill in all fields");
     return;
   }
 
@@ -26,11 +26,11 @@ export default function Register() {
   });
 
   if (error) {
-    Alert.alert("Erro", error.message);
+    Alert.alert("Error", error.message);
     return;
   }
 
-  Alert.alert("Sucesso", "Conta criada! Verifica o teu email para confirmar.");
+  Alert.alert("Success", "Account created! Check your email to confirm.");
   router.replace("/login");
 };
 
@@ -41,12 +41,12 @@ export default function Register() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.subTitle}>Registo</Text>
-        <Text style={styles.resumeText}>Crie a sua conta gratuita</Text>
+        <Text style={styles.subTitle}>Register</Text>
+        <Text style={styles.resumeText}>Create your free account</Text>
 
         <View style={styles.formContainer}>
           <TextInput
-            placeholder="Nome Completo"
+            placeholder="Full Name"
             placeholderTextColor="#94A3B8"
             style={styles.input}
             value={name}
@@ -73,14 +73,14 @@ export default function Register() {
           />
 
           <TouchableOpacity style={styles.registerButton} onPress={handleRegister}>
-            <Text style={styles.registerButtonText}>Criar Conta</Text>
+            <Text style={styles.registerButtonText}>Create Account</Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={styles.loginLink} 
             onPress={() => router.push("/login")}
           >
-            <Text style={styles.loginLinkText}>Já tem conta? Iniciar sessão</Text>
+            <Text style={styles.loginLinkText}>Already have an account? Log in</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
