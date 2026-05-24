@@ -33,7 +33,7 @@ export default function Home() {
 
     const { error } = await supabase.from('notas').delete().eq('id', selectedNote);
     if (error) {
-      Alert.alert('Erro', 'Não foi possível eliminar a nota.');
+      Alert.alert('Error', 'Could not delete the note.');
     } else {
       setSelectedNote(null);
       fetchData();
@@ -62,44 +62,44 @@ export default function Home() {
       ) : (
         <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 }}>
 
-          {/* Ações rápidas */}
-          <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', marginBottom: 12, letterSpacing: 1, marginTop: 24 }}>AÇÕES RÁPIDAS</Text>
+          {/* Quick actions */}
+          <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', marginBottom: 12, letterSpacing: 1, marginTop: 24 }}>QUICK ACTIONS</Text>
           <View style={{ flexDirection: 'row', gap: 12, marginBottom: 28 }}>
             <TouchableOpacity
               onPress={() => router.push('/new-note')}
-              style={{ flex: 1, backgroundColor: '#2544AD', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
+              style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
             >
-              <Text style={{ fontSize: 24 }}>📝</Text>
-              <Text style={{ color: '#fff', fontWeight: '700', marginTop: 6 }}>Nova Nota</Text>
+              <Text style={{ fontSize: 24, color: '#2563EB' }}>✦</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>New Note</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               onPress={() => router.push('/camera')}
-              style={{ flex: 1, backgroundColor: '#2544AD', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
+              style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
             >
-              <Text style={{ fontSize: 24 }}>📷</Text>
-              <Text style={{ color: '#fff', fontWeight: '700', marginTop: 6 }}>Scan</Text>
+              <Text style={{ fontSize: 24, color: '#2563EB' }}>⌖</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>Scan</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               onPress={() => router.push('/new-notebook')}
-              style={{ flex: 1, backgroundColor: '#2544AD', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
+              style={{ flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, alignItems: 'center', elevation: 3 }}
             >
-              <Text style={{ fontSize: 24 }}>📚</Text>
-              <Text style={{ color: '#fff', fontWeight: '700', marginTop: 6 }}>Caderno</Text>
+              <Text style={{ fontSize: 24, color: '#2563EB' }}>⧉</Text>
+              <Text style={{ color: '#2563EB', fontWeight: '700', marginTop: 6, fontSize: 12 }}>Notebook</Text>
             </TouchableOpacity>
           </View>
 
           {/* Cadernos */}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-            <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>CADERNOS</Text>
+            <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>NOTEBOOKS</Text>
             <TouchableOpacity onPress={() => router.push('/notebooks')}>
-              <Text style={{ color: '#2544AD', fontSize: 13, fontWeight: '600' }}>Ver todos</Text>
+              <Text style={{ color: '#2544AD', fontSize: 13, fontWeight: '600' }}>View all</Text>
             </TouchableOpacity>
           </View>
 
           {notebooks.length === 0 ? (
-            <Text style={{ color: '#94A3B8', fontSize: 14, marginBottom: 28 }}>Ainda não tens cadernos criados.</Text>
+            <Text style={{ color: '#94A3B8', fontSize: 14, marginBottom: 28 }}>You don't have any notebooks yet.</Text>
           ) : (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 28 }}>
               {notebooks.map((nb) => (
@@ -108,9 +108,9 @@ export default function Home() {
                   onPress={() => router.push({ pathname: '/notes', params: { notebookId: nb.id, notebookName: nb.name } })}
                   style={{ backgroundColor: '#E9F0F8', borderRadius: 12, padding: 16, marginRight: 12, width: 140, elevation: 2 }}
                 >
-                  <Text style={{ fontSize: 28, marginBottom: 8 }}>📚</Text>
+                  <Text style={{ fontSize: 28, marginBottom: 8, color: '#2563EB' }}>⧉</Text>
                   <Text style={{ color: '#1E2937', fontWeight: '700', fontSize: 14 }} numberOfLines={1}>{nb.name}</Text>
-                  <Text style={{ color: '#555', fontSize: 12, marginTop: 4 }} numberOfLines={2}>{nb.description || 'Sem descrição'}</Text>
+                  <Text style={{ color: '#555', fontSize: 12, marginTop: 4 }} numberOfLines={2}>{nb.description || 'No description'}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
@@ -118,21 +118,21 @@ export default function Home() {
 
           {/* Notas recentes */}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-            <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>NOTAS RECENTES</Text>
+            <Text style={{ color: '#555', fontSize: 13, fontWeight: '600', letterSpacing: 1 }}>RECENT NOTES</Text>
             {selectedNote && (
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <TouchableOpacity onPress={() => router.push({ pathname: '/edit-note', params: { noteId: selectedNote } })}>
-                  <Text style={{ color: '#2544AD', fontSize: 13, fontWeight: '600' }}>Editar</Text>
+                  <Text style={{ color: '#2544AD', fontSize: 13, fontWeight: '600' }}>Edit</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handleDeleteNote}>
-                  <Text style={{ color: '#EF4444', fontSize: 13, fontWeight: '600' }}>Eliminar</Text>
+                  <Text style={{ color: '#EF4444', fontSize: 13, fontWeight: '600' }}>Delete</Text>
                 </TouchableOpacity>
               </View>
             )}
           </View>
 
           {notes.length === 0 ? (
-            <Text style={{ color: '#94A3B8', fontSize: 14 }}>Ainda não tens notas criadas.</Text>
+            <Text style={{ color: '#94A3B8', fontSize: 14 }}>You don't have any notes yet.</Text>
           ) : (
             notes.map((note) => (
               <TouchableOpacity
@@ -161,9 +161,10 @@ export default function Home() {
       <View style={{ position: 'absolute', bottom: 30, left: 20, right: 20 }}>
         <TouchableOpacity
           onPress={() => router.push('/camera')}
-          style={{ backgroundColor: '#2544AD', borderRadius: 14, padding: 16, alignItems: 'center', elevation: 4 }}
+          style={{ backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, alignItems: 'center', elevation: 4, flexDirection: 'row', justifyContent: 'center' }}
         >
-          <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16 }}>📷 Detetar Texto</Text>
+          <Text style={{ color: '#2563EB', fontSize: 20, marginRight: 8 }}>⌬</Text>
+          <Text style={{ color: '#2563EB', fontWeight: '800', fontSize: 16 }}>Detect Text</Text>
         </TouchableOpacity>
       </View>
 

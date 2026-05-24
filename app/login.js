@@ -12,7 +12,7 @@ export default function Login() {
 
   const handleLogin = async () => {
   if (!email || !password) {
-    Alert.alert("Erro", "Preenche todos os campos");
+    Alert.alert("Error", "Please fill in all fields");
     return;
   }
 
@@ -22,7 +22,7 @@ export default function Login() {
   });
 
   if (error) {
-    Alert.alert("Erro", error.message);
+    Alert.alert("Error", error.message);
     return;
   }
 
@@ -37,7 +37,7 @@ export default function Login() {
 
       <View style={styles.content}>
         <Text style={styles.subTitle}>Login</Text>
-        <Text style={styles.resumeText}>Bem-vindo de volta</Text>
+        <Text style={styles.resumeText}>Welcome back</Text>
 
         <View style={styles.formContainer}>
           <TextInput
@@ -60,14 +60,14 @@ export default function Login() {
           />
 
           <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
-            <Text style={styles.loginButtonText}>Entrar</Text>
+            <Text style={styles.loginButtonText}>Sign In</Text>
           </TouchableOpacity>
 
           <TouchableOpacity 
             style={styles.registerLink} 
             onPress={() => router.push("/register")}
           >
-            <Text style={styles.registerLinkText}>Não tem conta? Criar conta</Text>
+            <Text style={styles.registerLinkText}>Don't have an account? Sign up</Text>
           </TouchableOpacity>
         </View>
       </View>

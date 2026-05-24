@@ -25,7 +25,7 @@ export default function EditNotebook() {
       .single();
 
     if (error) {
-      console.error('Erro ao carregar caderno:', error.message);
+      console.error('Error loading notebook:', error.message);
     } else {
       setName(data.name);
       setDescription(data.description || '');
@@ -34,7 +34,7 @@ export default function EditNotebook() {
 
   const handleUpdate = async () => {
     if (name.trim() === '') {
-      Alert.alert('Atenção', 'O nome do caderno é obrigatório.');
+      Alert.alert('Attention', 'Notebook name is required.');
       return;
     }
 
@@ -47,9 +47,9 @@ export default function EditNotebook() {
       .eq('id', notebookId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível atualizar o caderno.');
+      Alert.alert('Error', 'Could not update the notebook.');
     } else {
-      Alert.alert('Sucesso', 'Caderno atualizado!');
+      Alert.alert('Success', 'Notebook updated!');
       router.back();
     }
   };
@@ -83,7 +83,7 @@ export default function EditNotebook() {
           multiline
           value={description}
           onChangeText={setDescription}
-          placeholder="Descrição"
+          placeholder="Description"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />

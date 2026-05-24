@@ -12,7 +12,7 @@ export default function NewFolder() {
 
   const handleSave = async () => {
     if (name.trim() === '') {
-      Alert.alert('Atenção', 'O nome da pasta é obrigatório!');
+      Alert.alert('Attention', 'Folder name is required!');
       return;
     }
 
@@ -24,10 +24,10 @@ export default function NewFolder() {
       }]);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível criar a pasta.');
+      Alert.alert('Error', 'Could not create the folder.');
     } else {
-      Alert.alert('Sucesso', 'Pasta criada com sucesso!');
-      router.push('/notebooks'); // Ou para a lista de pastas
+      Alert.alert('Success', 'Folder created successfully!');
+      router.push('/notebooks'); // Or to the folder list
     }
   };
 
@@ -55,7 +55,7 @@ export default function NewFolder() {
           multiline
           value={description}
           onChangeText={setDescription}
-          placeholder="Descrição"
+          placeholder="Description"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />

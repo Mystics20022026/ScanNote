@@ -25,7 +25,7 @@ export default function EditFolder() {
       .single();
 
     if (error) {
-      console.error('Erro ao carregar pasta:', error.message);
+      console.error('Error loading folder:', error.message);
     } else {
       setName(data.name);
       setDescription(data.description || '');
@@ -34,7 +34,7 @@ export default function EditFolder() {
 
   const handleUpdate = async () => {
     if (name.trim() === '') {
-      Alert.alert('Atenção', 'O nome da pasta é obrigatório.');
+      Alert.alert('Attention', 'Folder name is required.');
       return;
     }
 
@@ -47,9 +47,9 @@ export default function EditFolder() {
       .eq('id', folderId);
 
     if (error) {
-      Alert.alert('Erro', 'Não foi possível atualizar a pasta.');
+      Alert.alert('Error', 'Could not update the folder.');
     } else {
-      Alert.alert('Sucesso', 'Pasta atualizada!');
+      Alert.alert('Success', 'Folder updated!');
       router.back();
     }
   };
@@ -83,7 +83,7 @@ export default function EditFolder() {
           multiline
           value={description}
           onChangeText={setDescription}
-          placeholder="Descrição"
+          placeholder="Description"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />
