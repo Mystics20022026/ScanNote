@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/new-note.styles";
+import { styles } from "./styles/new-note.styles";
 
 export default function NewNote() {
   const router = useRouter();
@@ -38,7 +38,7 @@ export default function NewNote() {
 
   const handleSave = async () => {
     if (text.trim() === '') {
-      Alert.alert('Attention', 'The detected text is empty!');
+      Alert.alert('Warning', 'The detected text is empty!');
       return;
     }
 
@@ -100,7 +100,7 @@ export default function NewNote() {
           multiline
           value={text}
           onChangeText={setText}
-          placeholder="This is the text detected"
+          placeholder="This is the detected text"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />
@@ -121,7 +121,10 @@ export default function NewNote() {
           <Text style={{ color: '#fff', fontSize: 14 }}>
             {selectedNotebook ? `Notebook: ${selectedNotebook.name}` : 'Add to a notebook (optional)'}
           </Text>
-          <Text style={{ color: '#94A3B8', fontSize: 18 }}>{showNotebooks ? '▲' : '▼'}</Text>
+
+          <Text style={{ color: '#94A3B8', fontSize: 18 }}>
+            {showNotebooks ? '▲' : '▼'}
+          </Text>
         </TouchableOpacity>
 
         {showNotebooks && (
@@ -155,7 +158,7 @@ export default function NewNote() {
 
             {notebooks.length === 0 && (
               <Text style={{ color: '#94A3B8', padding: 12, fontSize: 14 }}>
-                You don&apos;t have any notebooks yet.
+                You don't have any notebooks yet.
               </Text>
             )}
           </View>
@@ -176,6 +179,7 @@ export default function NewNote() {
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>Back</Text>
         </TouchableOpacity>
+
         <TouchableOpacity style={styles.seeNotesButton} onPress={() => router.push('/notebooks')}>
           <Text style={styles.seeNotesButtonText}>See Notebooks</Text>
         </TouchableOpacity>
