@@ -6,7 +6,8 @@ import { styles } from "./styles/new-note.styles";
 
 export default function NewNote() {
   const router = useRouter();
-  const { extractedText } = useLocalSearchParams();
+  // FIX 4: Recebe notebookId e notebookName como parâmetros opcionais
+  const { extractedText, notebookId, notebookName } = useLocalSearchParams();
   
   const [text, setText] = useState('');
   const [noteName, setNoteName] = useState('');
@@ -32,13 +33,25 @@ export default function NewNote() {
       .order('created_at', { ascending: false });
 
     if (!error) {
-      setNotebooks(data || []);
+      const notebookList = data || [];
+      setNotebooks(notebookList);
+
+      // FIX 4: Se viemos de dentro de um caderno, pré-selecionar automaticamente
+      if (notebookId) {
+        const preSelected = notebookList.find(nb => nb.id === notebookId);
+        if (preSelected) {
+          setSelectedNotebook(preSelected);
+        } else if (notebookName) {
+          // Fallback: criar objeto mínimo com id e nome
+          setSelectedNotebook({ id: notebookId, name: notebookName });
+        }
+      }
     }
   };
 
   const handleSave = async () => {
     if (text.trim() === '') {
-      Alert.alert('Attention', 'The detected text is empty!');
+      Alert.alert('Warning', 'The detected text is empty!');
       return;
     }
 
@@ -68,7 +81,7 @@ export default function NewNote() {
       setText('');
       setNoteName('');
       setSelectedNotebook(null);
-      router.replace('/');
+      router.back();
     }
   };
 
@@ -100,12 +113,12 @@ export default function NewNote() {
           multiline
           value={text}
           onChangeText={setText}
-          placeholder="This is the text detected"
+          placeholder="This is the detected text"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />
 
-        {/* Optional notebook selection */}
+        {/* FIX 4: Dropdown de notebook - pré-selecionado se vier de dentro de um caderno */}
         <TouchableOpacity
           style={{
             backgroundColor: '#1E3A5F',
@@ -121,7 +134,10 @@ export default function NewNote() {
           <Text style={{ color: '#fff', fontSize: 14 }}>
             {selectedNotebook ? `Notebook: ${selectedNotebook.name}` : 'Add to a notebook (optional)'}
           </Text>
-          <Text style={{ color: '#94A3B8', fontSize: 18 }}>{showNotebooks ? '▲' : '▼'}</Text>
+
+          <Text style={{ color: '#94A3B8', fontSize: 18 }}>
+            {showNotebooks ? '▲' : '▼'}
+          </Text>
         </TouchableOpacity>
 
         {showNotebooks && (
@@ -176,6 +192,7 @@ export default function NewNote() {
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>Back</Text>
         </TouchableOpacity>
+
         <TouchableOpacity style={styles.seeNotesButton} onPress={() => router.push('/notebooks')}>
           <Text style={styles.seeNotesButtonText}>See Notebooks</Text>
         </TouchableOpacity>

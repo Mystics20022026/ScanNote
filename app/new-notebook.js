@@ -10,7 +10,7 @@ export default function NewNotebook() {
 
   const handleSave = async () => {
     if (name.trim() === '') {
-      Alert.alert('Attention', 'Notebook name is required!');
+      Alert.alert('Warning', 'The notebook name is required!');
       return;
     }
 
@@ -58,18 +58,18 @@ export default function NewNotebook() {
         <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
           <Text style={styles.saveButtonText}>Save</Text>
         </TouchableOpacity>
-      </View>
 
-      <View style={styles.footerSticky}>
-        <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Text style={styles.backButtonText}>Back</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.seeNotebooksButton}
-          onPress={() => router.push('/notebooks')}
-        >
-          <Text style={styles.seeNotebooksButtonText}>See Notebooks</Text>
-        </TouchableOpacity>
+        <View style={styles.footerSticky}>
+          <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+            <Text style={styles.backButtonText}>Back</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.seeNotebooksButton}
+            onPress={() => router.push('/notebooks')}
+          >
+            <Text style={styles.seeNotebooksButtonText}>See Notebooks</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );

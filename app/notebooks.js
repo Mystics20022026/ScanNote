@@ -27,31 +27,46 @@ export default function Notebooks() {
   }, []);
 
   const fetchNotebooks = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from('notebooks')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('notebooks')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
 
-  if (error) {
-    console.error('Error loading notebooks:', error.message);
-  } else {
-    setNotebooks(data || []);
-  }
-};
+    if (error) {
+      console.error('Error loading notebooks:', error.message);
+    } else {
+      setNotebooks(data || []);
+    }
+  };
 
-  const handleSelect = (id) => {
+  // FIX 2: Toque simples abre o caderno, toque longo seleciona
+  const handlePress = (item) => {
+    if (selectedId) {
+      // Se já há seleção, toque alterna seleção
+      setSelectedId((prev) => (prev === item.id ? null : item.id));
+    } else {
+      // Abre o caderno e mostra as notas dentro dele
+      router.push({
+        pathname: '/notes',
+        params: { notebookId: item.id, notebookName: item.name }
+      });
+    }
+  };
+
+  const handleLongPress = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));
   };
 
   const handleDelete = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a notebook first.');
+      Alert.alert('Warning', 'Long-press a notebook to select it first.');
       return;
     }
+
     Alert.alert(
       'Delete',
       `Are you sure you want to delete "${selectedNotebook?.name}"?`,
@@ -80,9 +95,10 @@ export default function Notebooks() {
 
   const handleEdit = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a notebook first.');
+      Alert.alert('Warning', 'Long-press a notebook to select it first.');
       return;
     }
+
     setInputName(selectedNotebook?.name || '');
     setRenameModal(true);
   };
@@ -101,27 +117,28 @@ export default function Notebooks() {
       fetchNotebooks();
       setRenameModal(false);
       setInputName('');
+      setSelectedId(null);
     }
   };
 
   const handleNewNotebook = async () => {
-  if (inputName.trim() === '') return;
+    if (inputName.trim() === '') return;
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { error } = await supabase
-    .from('notebooks')
-    .insert([{ name: inputName.trim(), user_id: user.id }]);
+    const { error } = await supabase
+      .from('notebooks')
+      .insert([{ name: inputName.trim(), user_id: user.id }]);
 
-  if (error) {
-    Alert.alert('Error', 'Could not create the notebook.');
-  } else {
-    fetchNotebooks();
-    setNewNotebookModal(false);
-    setInputName('');
-  }
-};
+    if (error) {
+      Alert.alert('Error', 'Could not create the notebook.');
+    } else {
+      fetchNotebooks();
+      setNewNotebookModal(false);
+      setInputName('');
+    }
+  };
 
   const rows = [];
   for (let i = 0; i < notebooks.length; i += 2) {
@@ -135,7 +152,9 @@ export default function Notebooks() {
       </View>
 
       <Text style={styles.subTitle}>My Notebooks</Text>
-      <Text style={styles.resumeText}>Summary</Text>
+      <Text style={styles.resumeText}>
+        {selectedId ? 'Long-press to select • Tap to open' : 'Tap to open • Long-press to select'}
+      </Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.gridContainer}>
@@ -149,7 +168,10 @@ export default function Notebooks() {
                       styles.notebookBox,
                       selectedId === item.id && styles.notebookBoxSelected
                     ]}
-                    onPress={() => handleSelect(item.id)}
+                    // FIX 2: Toque abre o caderno (ou alterna seleção se já houver seleção)
+                    onPress={() => handlePress(item)}
+                    // Toque longo seleciona para editar/apagar
+                    onLongPress={() => handleLongPress(item.id)}
                   >
                     <Text style={styles.notebookText}>{item.name}</Text>
                   </TouchableOpacity>
@@ -169,6 +191,15 @@ export default function Notebooks() {
               <Text style={styles.actionTextInline}>Edit</Text>
             </TouchableOpacity>
           </View>
+
+          {selectedId && (
+            <TouchableOpacity
+              style={{ alignSelf: 'center', marginTop: 8, padding: 8 }}
+              onPress={() => setSelectedId(null)}
+            >
+              <Text style={{ color: '#94A3B8', fontSize: 13 }}>Clear selection</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </ScrollView>
 
