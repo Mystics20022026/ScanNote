@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/edit-note.styles";
+import { styles } from "./styles/edit-note.styles";
 
 export default function EditNote() {
   const router = useRouter();
@@ -12,29 +12,29 @@ export default function EditNote() {
   const [noteName, setNoteName] = useState('');
 
   useEffect(() => {
-    const fetchNoteDetails = async () => {
-      const { data, error } = await supabase
-        .from('notas')
-        .select('*')
-        .eq('id', noteId)
-        .single();
-
-      if (error) {
-        console.error('Error loading note:', error.message);
-      } else {
-        setNoteName(data.title);
-        setText(data.content);
-      }
-    };
-
     if (noteId) {
       fetchNoteDetails();
     }
   }, [noteId]);
 
+  const fetchNoteDetails = async () => {
+    const { data, error } = await supabase
+      .from('notas')
+      .select('*')
+      .eq('id', noteId)
+      .single();
+
+    if (error) {
+      console.error('Error loading note:', error.message);
+    } else {
+      setNoteName(data.title);
+      setText(data.content);
+    }
+  };
+
   const handleUpdate = async () => {
     if (text.trim() === '') {
-      Alert.alert('Attention', 'Note content cannot be empty.');
+      Alert.alert('Warning', 'The note content cannot be empty.');
       return;
     }
 
@@ -82,7 +82,7 @@ export default function EditNote() {
           multiline
           value={text}
           onChangeText={setText}
-          placeholder="This is the text detected"
+          placeholder="This is the detected text"
           placeholderTextColor="#94A3B8"
           textAlignVertical="top"
         />

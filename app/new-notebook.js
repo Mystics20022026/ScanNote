@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/new-notebook.styles";
+import { styles } from "./styles/new-notebook.styles";
 
 export default function NewNotebook() {
   const router = useRouter();
@@ -10,7 +10,7 @@ export default function NewNotebook() {
 
   const handleSave = async () => {
     if (name.trim() === '') {
-      Alert.alert('Attention', 'Notebook name is required!');
+      Alert.alert('Warning', 'The notebook name is required!');
       return;
     }
 

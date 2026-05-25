@@ -9,7 +9,7 @@ import {
   TouchableOpacity, View
 } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/notebooks.styles";
+import { styles } from "./styles/notebooks.styles";
 
 export default function Notebooks() {
   const router = useRouter();
@@ -27,21 +27,21 @@ export default function Notebooks() {
   }, []);
 
   const fetchNotebooks = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from('notebooks')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('notebooks')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
 
-  if (error) {
-    console.error('Error loading notebooks:', error.message);
-  } else {
-    setNotebooks(data || []);
-  }
-};
+    if (error) {
+      console.error('Error loading notebooks:', error.message);
+    } else {
+      setNotebooks(data || []);
+    }
+  };
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));
@@ -49,9 +49,10 @@ export default function Notebooks() {
 
   const handleDelete = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a notebook first.');
+      Alert.alert('Warning', 'Select a notebook first.');
       return;
     }
+
     Alert.alert(
       'Delete',
       `Are you sure you want to delete "${selectedNotebook?.name}"?`,
@@ -80,9 +81,10 @@ export default function Notebooks() {
 
   const handleEdit = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a notebook first.');
+      Alert.alert('Warning', 'Select a notebook first.');
       return;
     }
+
     setInputName(selectedNotebook?.name || '');
     setRenameModal(true);
   };
@@ -105,23 +107,23 @@ export default function Notebooks() {
   };
 
   const handleNewNotebook = async () => {
-  if (inputName.trim() === '') return;
+    if (inputName.trim() === '') return;
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { error } = await supabase
-    .from('notebooks')
-    .insert([{ name: inputName.trim(), user_id: user.id }]);
+    const { error } = await supabase
+      .from('notebooks')
+      .insert([{ name: inputName.trim(), user_id: user.id }]);
 
-  if (error) {
-    Alert.alert('Error', 'Could not create the notebook.');
-  } else {
-    fetchNotebooks();
-    setNewNotebookModal(false);
-    setInputName('');
-  }
-};
+    if (error) {
+      Alert.alert('Error', 'Could not create the notebook.');
+    } else {
+      fetchNotebooks();
+      setNewNotebookModal(false);
+      setInputName('');
+    }
+  };
 
   const rows = [];
   for (let i = 0; i < notebooks.length; i += 2) {
@@ -135,7 +137,7 @@ export default function Notebooks() {
       </View>
 
       <Text style={styles.subTitle}>My Notebooks</Text>
-      <Text style={styles.resumeText}>Summary</Text>
+      <Text style={styles.resumeText}>Resume</Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.gridContainer}>

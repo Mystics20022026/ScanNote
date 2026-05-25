@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/notes.styles";
+import { styles } from "./styles/notes.styles";
 
 export default function Notes() {
   const router = useRouter();
@@ -11,7 +11,11 @@ export default function Notes() {
   const [notes, setNotes] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
 
-  const fetchNotes = useCallback(async () => {
+  useEffect(() => {
+    fetchNotes();
+  }, [notebookId]);
+
+  const fetchNotes = async () => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
 
@@ -27,11 +31,7 @@ export default function Notes() {
     } else {
       setNotes(data || []);
     }
-  }, [notebookId]);
-
-  useEffect(() => {
-    fetchNotes();
-  }, [fetchNotes]);
+  };
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));
@@ -39,7 +39,7 @@ export default function Notes() {
 
   const handleDelete = async () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a note first.');
+      Alert.alert('Warning', 'Select a note first.');
       return;
     }
 
@@ -93,11 +93,34 @@ export default function Notes() {
           </View>
 
           <View style={styles.actionButtonsInline}>
+            <TouchableOpacity
+              style={styles.inlineActionButton}
+              onPress={() => {
+                if (!selectedId) {
+                  Alert.alert('Warning', 'Select a note first.');
+                  return;
+                }
+                router.push({ pathname: '/view-note', params: { noteId: selectedId } });
+              }}
+            >
+              <Text style={styles.actionTextInline}>View</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.inlineActionButton}
+              onPress={() => {
+                if (!selectedId) {
+                  Alert.alert('Warning', 'Select a note first.');
+                  return;
+                }
+                router.push({ pathname: '/see-note', params: { noteId: selectedId } });
+              }}
+            >
+              <Text style={styles.actionTextInline}>Edit</Text>
+            </TouchableOpacity>
+
             <TouchableOpacity style={styles.inlineActionButton} onPress={handleDelete}>
               <Text style={styles.actionTextInline}>Delete</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.inlineActionButton}>
-              <Text style={styles.actionTextInline}>Edit</Text>
             </TouchableOpacity>
           </View>
         </View>

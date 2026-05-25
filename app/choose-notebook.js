@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/choose-notebook.styles";
+import { styles } from "./styles/choose-notebook.styles";
 
 export default function ChooseNotebook() {
   const router = useRouter();
@@ -16,51 +16,51 @@ export default function ChooseNotebook() {
   }, []);
 
   const fetchNotebooks = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from('notebooks')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('name', { ascending: true });
+    const { data, error } = await supabase
+      .from('notebooks')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('name', { ascending: true });
 
-  if (error) {
-    console.error('Error loading notebooks:', error.message);
-  } else {
-    setNotebooks(data || []);
-  }
-};
+    if (error) {
+      console.error('Error loading notebooks:', error.message);
+    } else {
+      setNotebooks(data || []);
+    }
+  };
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));
   };
 
   const handleSaveNote = async () => {
-  if (!selectedId) {
-    Alert.alert('Attention', 'Please select a notebook.');
-    return;
-  }
+    if (!selectedId) {
+      Alert.alert('Warning', 'Please select a notebook.');
+      return;
+    }
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { error } = await supabase
-    .from('notas')
-    .insert([{ 
-      title: noteTitle || 'Untitled note',
-      content: noteContent,
-      notebook_id: selectedId,
-      user_id: user.id
-    }]);
+    const { error } = await supabase
+      .from('notas')
+      .insert([{ 
+        title: noteTitle || 'Untitled note',
+        content: noteContent,
+        notebook_id: selectedId,
+        user_id: user.id
+      }]);
 
-  if (error) {
-    Alert.alert('Error', 'Could not save the note.');
-  } else {
-    Alert.alert('Success', 'Note saved in the selected notebook!');
-    router.push('/notebooks');
-  }
-};
+    if (error) {
+      Alert.alert('Error', 'Could not save the note.');
+    } else {
+      Alert.alert('Success', 'Note saved to the selected notebook!');
+      router.push('/notebooks');
+    }
+  };
 
   const rows = [];
   for (let i = 0; i < notebooks.length; i += 2) {

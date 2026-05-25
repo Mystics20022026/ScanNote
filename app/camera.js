@@ -1,11 +1,11 @@
-import { useRouter } from 'expo-router';
-import { useState, useRef } from 'react';
-import { Text, View, TouchableOpacity, Alert } from 'react-native';
-import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
+import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
-import { styles } from "./_styles/camera.styles";
+import { useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import { Alert, Text, TouchableOpacity, View } from 'react-native';
+import { styles } from "./styles/camera.styles";
 
 export default function Camera() {
   const router = useRouter();
@@ -68,7 +68,7 @@ export default function Camera() {
 
     if (extractedText.trim() === '') {
       extractedText =
-        'Could not extract text clearly.\n\nTry using a sharper image with good lighting.';
+        'Could not extract the text clearly.\n\nTry using a sharper image with better lighting.';
     }
 
     return extractedText.trim();

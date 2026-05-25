@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/choose-folder.styles";
+import { styles } from "./styles/choose-folder.styles";
 
 export default function ChooseFolder() {
   const router = useRouter();
@@ -14,19 +14,19 @@ export default function ChooseFolder() {
   }, []);
 
   const fetchFolders = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from('folders')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('name', { ascending: true });
+    const { data, error } = await supabase
+      .from('folders')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('name', { ascending: true });
 
-  if (!error) {
-    setFolders(data || []);
-  }
-};
+    if (!error) {
+      setFolders(data || []);
+    }
+  };
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));

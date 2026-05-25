@@ -9,7 +9,7 @@ import {
   TouchableOpacity, View
 } from 'react-native';
 import { supabase } from '../lib/supabase';
-import { styles } from "./_styles/folders.styles";
+import { styles } from "./styles/folders.styles";
 
 export default function Folders() {
   const router = useRouter();
@@ -27,21 +27,21 @@ export default function Folders() {
   }, []);
 
   const fetchFolders = async () => {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from('folders')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('folders')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
 
-  if (error) {
-    console.error(error.message);
-  } else {
-    setFolders(data || []);
-  }
-};
+    if (error) {
+      console.error(error.message);
+    } else {
+      setFolders(data || []);
+    }
+  };
 
   const handleSelect = (id) => {
     setSelectedId((prev) => (prev === id ? null : id));
@@ -49,9 +49,10 @@ export default function Folders() {
 
   const handleDelete = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a folder first.');
+      Alert.alert('Warning', 'Select a folder first.');
       return;
     }
+
     Alert.alert(
       'Delete',
       `Are you sure you want to delete "${selectedFolder?.name}"?`,
@@ -80,9 +81,10 @@ export default function Folders() {
 
   const handleEdit = () => {
     if (!selectedId) {
-      Alert.alert('Attention', 'Select a folder first.');
+      Alert.alert('Warning', 'Select a folder first.');
       return;
     }
+
     setInputName(selectedFolder?.name || '');
     setRenameModal(true);
   };
@@ -105,23 +107,24 @@ export default function Folders() {
   };
 
   const handleNewFolder = async () => {
-  if (inputName.trim() === '') return;
+    if (inputName.trim() === '') return;
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
 
-  const { error } = await supabase
-    .from('folders')
-    .insert([{ name: inputName.trim(), user_id: user.id }]);
+    const { error } = await supabase
+      .from('folders')
+      .insert([{ name: inputName.trim(), user_id: user.id }]);
 
-  if (error) {
-    Alert.alert('Error', 'Could not create the folder.');
-  } else {
-    fetchFolders();
-    setNewFolderModal(false);
-    setInputName('');
-  }
-};
+    if (error) {
+      Alert.alert('Error', 'Could not create the folder.');
+    } else {
+      fetchFolders();
+      setNewFolderModal(false);
+      setInputName('');
+    }
+  };
+
   const rows = [];
   for (let i = 0; i < folders.length; i += 2) {
     rows.push(folders.slice(i, i + 2));
@@ -134,7 +137,7 @@ export default function Folders() {
       </View>
 
       <Text style={styles.subTitle}>My Folders</Text>
-      <Text style={styles.resumeText}>Summary</Text>
+      <Text style={styles.resumeText}>Resume</Text>
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.gridContainer}>
